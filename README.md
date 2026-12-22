@@ -25,6 +25,72 @@ I’m sharing this repository publicly because I believe the best way to learn I
 
 ---
 
+## Infrastructure Architecture
+
+```mermaid
+flowchart TB
+    Internet((Internet / Remote Users))
+
+    subgraph Edge["Edge & Zero-Trust Access"]
+        CF["Cloudflare Edge<br/>(DNS / WAF / Zero Trust)"]
+        Tunnel["Cloudflare Tunnel<br/>(Outbound-Only)"]
+        OPNsense["OPNsense Firewall<br/>(VLAN Segmentation & CrowdSec LAPI)"]
+    end
+
+    subgraph Identity["Identity & Core Services"]
+        Authentik["Authentik IdP<br/>(SSO / MFA / WebAuthn / LDAP)"]
+        DNS["Unbound & AdGuard Home<br/>(DoT & Split-Horizon DNS)"]
+        Semaphore["Ansible Semaphore<br/>(Automated Orchestration & Backups)"]
+    end
+
+    subgraph Compute["Proxmox VE Cluster (3 Nodes)"]
+        PVE1["pve-node-01"]
+        PVE2["pve-node-02"]
+        PVE3["pve-node-03"]
+    end
+
+    subgraph Storage["Storage, Backup & DMZ"]
+        TrueNAS["TrueNAS<br/>(NFS Shared Storage & Media)"]
+        NasProxy["DMZ Reverse Proxy<br/>(NPMplus + Standalone Authentik Outpost)"]
+        PBS["Proxmox Backup Server<br/>(pbs-primary / pbs-secondary / pbs-offsite)"]
+    end
+
+    Internet --> CF
+    CF --> Tunnel
+    Tunnel --> OPNsense
+    OPNsense <--> Authentik
+    OPNsense <--> DNS
+    OPNsense --> NasProxy
+    NasProxy <-->|Outpost Auth| Authentik
+    NasProxy --> TrueNAS
+    Compute --- Storage
+    Compute -.->|Encrypted Backups| PBS
+    Semaphore -.->|SSH / API Automation| Compute
+```
+
+## Automated Documentation Pipeline
+
+```mermaid
+flowchart LR
+    BookStack["BookStack Wiki<br/>(Source of Truth)"]
+    Semaphore["Ansible Semaphore<br/>(Scheduled Daily Job)"]
+    Exporter["Python API Exporter<br/>(UTF-8 Markdown + Assets)"]
+    PrivateRepo[("Private GitHub Repo<br/>(Full-Fidelity Backup)")]
+    Sanitizer["Python Sanitizer Engine<br/>(Regex + JSON Alias Rules)"]
+    Audit{"Pre-Push<br/>Leak Audit<br/>(grep Gate)"}
+    PublicRepo[("Public Portfolio Repo<br/>(homelab-architecture)")]
+    Alert["HTML Email Report<br/>(SMTP Status & Logs)"]
+
+    Semaphore -->|Triggers| Exporter
+    BookStack -->|REST API| Exporter
+    Exporter -->|Full Markdown + Images| PrivateRepo
+    Exporter -->|Raw Markdown| Sanitizer
+    Sanitizer -->|Scrubbed Markdown| Audit
+    Audit -->|Pass| PublicRepo
+    Audit -->|Fail: Block Push| Alert
+    PublicRepo --> Alert
+```
+
 ## Explore the Guides & Runbooks
 
 *(Browse the folders above to dive into specific walkthroughs, architecture notes, and sanitized configuration examples—new guides are added as the lab evolves.)*
