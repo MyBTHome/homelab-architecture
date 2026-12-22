@@ -37,10 +37,17 @@ flowchart TB
         OPNsense["OPNsense Firewall<br/>(VLAN Segmentation & CrowdSec LAPI)"]
     end
 
-    subgraph Identity["Identity & Core Services"]
+    subgraph CoreVLAN["Core Services VLAN"]
+        CoreNPM["Core NPMplus<br/>(Internal Reverse Proxy)"]
         Authentik["Authentik IdP<br/>(SSO / MFA / WebAuthn / LDAP)"]
         DNS["Unbound & AdGuard Home<br/>(DoT & Split-Horizon DNS)"]
-        Semaphore["Ansible Semaphore<br/>(Automated Orchestration & Backups)"]
+        Semaphore["Ansible Semaphore<br/>(Orchestration & Automated Sync)"]
+        Monitoring["Prometheus, Grafana & NUT<br/>(Metrics, Alerts & UPS Power)"]
+    end
+
+    subgraph DMZ["DMZ & Public-Facing Services"]
+        MailNPM["Mail Server NPMplus<br/>(DMZ Reverse Proxy & Outpost)"]
+        Mailcow["Mailcow Suite<br/>(Self-Hosted Email)"]
     end
 
     subgraph Compute["Proxmox VE Cluster (3 Nodes)"]
@@ -49,23 +56,37 @@ flowchart TB
         PVE3["pve-node-03"]
     end
 
-    subgraph Storage["Storage, Backup & DMZ"]
-        TrueNAS["TrueNAS<br/>(NFS Shared Storage & Media)"]
-        NasProxy["DMZ Reverse Proxy<br/>(NPMplus + Standalone Authentik Outpost)"]
+    subgraph Storage["Storage, Backup & Media VLAN"]
+        NasNPM["TrueNAS NPMplus<br/>(Storage Reverse Proxy & Outpost)"]
+        TrueNAS["TrueNAS<br/>(NFS Shared Storage & Nextcloud)"]
+        Plex["Plex Media Server<br/>(Hosted on TrueNAS)"]
         PBS["Proxmox Backup Server<br/>(pbs-primary / pbs-secondary / pbs-offsite)"]
     end
 
     Internet --> CF
+    CF -->|Port 443| MailNPM
     CF --> Tunnel
     Tunnel --> OPNsense
-    OPNsense <--> Authentik
+
+    OPNsense <--> CoreNPM
+    OPNsense --> MailNPM
     OPNsense <--> DNS
-    OPNsense --> NasProxy
-    NasProxy <-->|Outpost Auth| Authentik
-    NasProxy --> TrueNAS
+
+    CoreNPM <--> Authentik
+    CoreNPM --> Semaphore
+    CoreNPM --> Monitoring
+
+    MailNPM <-->|Outpost Auth| Authentik
+    MailNPM --> Mailcow
+    MailNPM -->|Proxies Plex| Plex
+
+    NasNPM <-->|Outpost Auth| Authentik
+    NasNPM --> TrueNAS
+
     Compute --- Storage
     Compute -.->|Encrypted Backups| PBS
-    Semaphore -.->|SSH / API Automation| Compute
+    Semaphore -.->|SSH & API Automation| Compute
+    Monitoring -.->|Scrapes Telemetry| Compute
 ```
 
 ## Automated Documentation Pipeline
