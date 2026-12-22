@@ -40,7 +40,7 @@ flowchart TB
         CoreTunnel["cloudflared<br/>Core Docker"]
         CoreNPM["Core NPMplus<br/>Internal Proxy"]
         Authentik["Authentik IdP<br/>SSO, MFA & LDAP"]
-        CoreApps["Vaultwarden, Mealie<br/>& BookStack<br/>& Nextcloud"]
+        CoreApps["Vaultwarden, Mealie, BookStack<br/>& Nextcloud"]
         DNS["Unbound & AdGuard<br/>DoT & Local DNS"]
         Semaphore["Ansible Semaphore<br/>Automation & Sync"]
     end
