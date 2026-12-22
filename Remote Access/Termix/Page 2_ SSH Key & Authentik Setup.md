@@ -16,14 +16,13 @@ All Linux servers in this environment enforce **Public Key Authentication only**
 
 ---
 
-## Step 2: Add Your Public Key to Authentik
 ## Step 2: Add Your Public Key via Authentik User Settings
 1. Log in to your [Authentik User Dashboard](https://authentik.example.com).
 2. Click the **Settings cogwheel icon** in the top-right corner to open your **User Settings**.
 [> *[Image placeholder: image-1796533923758.png]*](https://bookstack.example.com/uploads/images/gallery/2026-12/image-1796533923758.png)
 3. Locate the **SSH Public Key** (`sshPublicKey`) field and paste your copied public key (`ssh-ed25519 AAAA...`).
 4. [> *[Image placeholder: image-1796533942708.png]*](https://bookstack.example.com/uploads/images/gallery/2026-12/image-1796533942708.png)
-5. Click **Save** to update your profile. *(Make sure your account has already been added to the **`ldapadmins`** group by an existing admin.).  If you are reading then then you already have 😘*
+5. Click **Save** to update your profile. *(Make sure your account has already been added to the **`ldapadmins`** group by an existing admin.).  If you are reading then you already have 😘*
 
 ---
 

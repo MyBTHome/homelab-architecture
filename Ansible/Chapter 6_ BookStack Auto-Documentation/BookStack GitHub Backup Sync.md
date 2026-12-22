@@ -67,4 +67,4 @@ This pipeline performs a daily, automated dual-repository export of the BookStac
 ## 🛡️ Sanitization Rules & Emergency History Scrubbing
 
 For detailed documentation on how the sanitization pipeline filters sensitive pages, dry-run leak auditing commands, and the emergency procedure for squashing leaked commits from public Git history, see the companion runbook:
-* **Related Guide:** *Public Documentation Sanitization & Git History Scrubbing* (in this chapter)
+* **Related Guide:** *[Public Documentation Sanitization & Git History Scrubbing](https://bookstack.example.com/books/ansible/page/public-documentation-sanitization-git-history-scrubbing)* (in this chapter)

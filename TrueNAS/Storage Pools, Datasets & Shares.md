@@ -1,12 +1,12 @@
 # Storage Pools, Datasets & Shares
 
-> 🔄 **Last Synced:** 2026-12-21 03:15:40 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - TrueNAS**)
+> 🔄 **Last Synced:** 2026-12-22 03:15:41 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - TrueNAS**)
 
 ## 🖥️ System Overview (`truenas`)
 
 | 🏷️ Hostname | 💓 Status | 📦 TrueNAS Version | ⏱️ Uptime | 🗄️ ZFS Pools | 📂 Shares (SMB / NFS) |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| `truenas` | 🟢 **Online** | `25.10.9` | 4h | **2** | **1** SMB / **1** NFS |
+| `truenas` | 🟢 **Online** | `25.10.9` | 1d 4h | **2** | **1** SMB / **1** NFS |
 
 ---
 
@@ -14,7 +14,7 @@
 
 | 🏷️ Pool Name | 🚦 Status | 💾 Used / Total | 📊 Capacity | 🧹 Last Scrub |
 | :--- | :---: | :---: | :---: | :---: |
-| **nvme** | 🟢 ONLINE | `29.8 GB` / `197.0 GB` | **15.1%** | 2026-11-29 |
+| **nvme** | 🟢 ONLINE | `29.9 GB` / `197.0 GB` | **15.2%** | 2026-11-29 |
 | **HGST_Pool** | 🟢 ONLINE | `6.35 TB` / `21.81 TB` | **29.1%** | 2026-11-22 |
 ### 🏗️ Proxmox Host Storage Backing (`pve-node-03` → VM `119`)
 
@@ -39,9 +39,9 @@
 | <code>HGST_Pool/Fam/MSK</code> | 0&nbsp;MB | 11.11&nbsp;TB | `LZ4` | Only MSK Can Access |
 | <code>HGST_Pool/PlexMedia</code> | 4.39&nbsp;TB | 11.11&nbsp;TB | `LZ4` | Top Level Dir for all Plex Media (Movies, Shows, Music, Books) |
 | <code>HGST_Pool/pve</code> | 222.8&nbsp;GB | 11.11&nbsp;TB | `LZ4` | NFS Shared to Proxmox Cluster Named nas-storage |
-| <code>nvme</code> | 29.8&nbsp;GB | 161.1&nbsp;GB | `LZ4` | M.2 NVME drive in Darkrock Tower 200GB for Docker Container Configs and Downloads |
-| <code>nvme/downloads</code> | 12.8&nbsp;GB | 161.1&nbsp;GB | `LZ4` | downloads directories for Movies, Shows, Books, Music |
-| <code>nvme/hosting</code> | 14.7&nbsp;GB | 161.1&nbsp;GB | `LZ4` | Where config directories are stored for all docker containers |
+| <code>nvme</code> | 29.9&nbsp;GB | 161.0&nbsp;GB | `LZ4` | M.2 NVME drive in Darkrock Tower 200GB for Docker Container Configs and Downloads |
+| <code>nvme/downloads</code> | 12.8&nbsp;GB | 161.0&nbsp;GB | `LZ4` | downloads directories for Movies, Shows, Books, Music |
+| <code>nvme/hosting</code> | 14.7&nbsp;GB | 161.0&nbsp;GB | `LZ4` | Where config directories are stored for all docker containers |
 ---
 
 ## 🔗 SMB Shares
