@@ -28,40 +28,38 @@ I’m sharing this repository publicly because I believe the best way to learn I
 ## Infrastructure Architecture
 
 ```mermaid
-flowchart TB
-    Internet((Internet / Remote Users))
+flowchart LR
+    Internet(["Internet & Users"])
 
     subgraph Edge["Edge & Firewall"]
-        CF["Cloudflare Edge<br/>(DNS / WAF / Zero Trust)"]
-        OPNsense["OPNsense Firewall<br/>(VLAN Segmentation & CrowdSec LAPI)"]
+        CF["Cloudflare Edge\nDNS, WAF & Zero Trust"]
+        OPNsense["OPNsense VM\nVLANs & CrowdSec LAPI"]
     end
 
     subgraph CoreVLAN["Core Services VLAN"]
-        CoreTunnel["cloudflared Connector<br/>(Core Docker)"]
-        CoreNPM["Core NPMplus<br/>(Internal Reverse Proxy)"]
-        Authentik["Authentik IdP<br/>(SSO / MFA / WebAuthn / LDAP)"]
-        DNS["Unbound & AdGuard Home<br/>(DoT & Split-Horizon DNS)"]
-        Semaphore["Ansible Semaphore<br/>(Orchestration & Automated Sync)"]
-        Monitoring["Prometheus, Grafana & NUT<br/>(Metrics, Alerts & UPS Power)"]
+        CoreTunnel["cloudflared\nCore Docker"]
+        CoreNPM["Core NPMplus\nInternal Proxy"]
+        Authentik["Authentik IdP\nSSO, MFA & LDAP"]
+        CoreApps["Core Apps\nVaultwarden, Mealie & BookStack"]
+        DNS["Unbound & AdGuard\nDoT & Local DNS"]
+        Semaphore["Ansible Semaphore\nAutomation & Sync"]
     end
 
     subgraph DMZ["DMZ VLAN"]
-        MailNPM["Mail Server NPMplus<br/>(DMZ Reverse Proxy & Outpost)"]
-        Mailcow["Mailcow Suite<br/>(Self-Hosted Email)"]
+        MailNPM["Mail NPMplus\nDMZ Proxy & Outpost"]
+        Mailcow["Mailcow Suite\nSelf-Hosted Email"]
     end
 
-    subgraph Compute["Proxmox VE Cluster (3 Nodes)"]
-        PVE1["pve-node-01"]
-        PVE2["pve-node-02"]
-        PVE3["pve-node-03"]
+    subgraph Storage["Storage, Media & Backup VLAN"]
+        NasTunnel["cloudflared\nTrueNAS Docker"]
+        NasNPM["TrueNAS NPMplus\nStorage Proxy & Outpost"]
+        TrueNAS["TrueNAS Scale\nZFS / NFS Storage"]
+        NasApps["TrueNAS Apps\nNextcloud & Plex"]
+        PBS["Proxmox Backup Server\nPrimary, Secondary & Offsite"]
     end
 
-    subgraph Storage["Storage, Backup & Media VLAN"]
-        NasTunnel["cloudflared Connector<br/>(TrueNAS Docker)"]
-        NasNPM["TrueNAS NPMplus<br/>(Storage Reverse Proxy & Outpost)"]
-        TrueNAS["TrueNAS<br/>(NFS Shared Storage & Nextcloud)"]
-        Plex["Plex Media Server<br/>(Hosted on TrueNAS)"]
-        PBS["Proxmox Backup Server<br/>(pbs-primary / pbs-secondary / pbs-offsite)"]
+    subgraph Cluster["Hypervisor Foundation - Proxmox VE Cluster"]
+        PVE["pve-node-01 | pve-node-02 | pve-node-03\nHosts All VMs, LXCs & Docker Stacks"]
     end
 
     Internet --> CF
@@ -74,22 +72,25 @@ flowchart TB
     OPNsense <--> DNS
 
     CoreTunnel --> CoreNPM
-    CoreNPM <--> Authentik
+    CoreNPM <-->|SSO / Outpost| Authentik
+    CoreNPM --> CoreApps
     CoreNPM --> Semaphore
-    CoreNPM --> Monitoring
 
     MailNPM <-->|Outpost Auth| Authentik
     MailNPM --> Mailcow
-    MailNPM -->|Proxies Plex| Plex
+    MailNPM -->|Proxies Plex| NasApps
 
     NasTunnel --> NasNPM
     NasNPM <-->|Outpost Auth| Authentik
     NasNPM --> TrueNAS
+    NasNPM --> NasApps
 
-    Compute --- Storage
-    Compute -.->|Encrypted Backups| PBS
-    Semaphore -.->|SSH & API Automation| Compute
-    Monitoring -.->|Scrapes Telemetry| Compute
+    Cluster ==>|Virtualizes & Powers| Edge
+    Cluster ==>|Virtualizes & Powers| CoreVLAN
+    Cluster ==>|Virtualizes & Powers| DMZ
+    Cluster ==>|Virtualizes & Powers| Storage
+    Cluster -.->|Encrypted Backups| PBS
+    Semaphore -.->|SSH & API Automation| Cluster
 ```
 
 ## Automated Documentation Pipeline
