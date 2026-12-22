@@ -28,38 +28,40 @@ I’m sharing this repository publicly because I believe the best way to learn I
 ## Infrastructure Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     Internet(["Internet & Users"])
 
     subgraph Edge["Edge & Firewall"]
-        CF["Cloudflare Edge\nDNS, WAF & Zero Trust"]
-        OPNsense["OPNsense VM\nVLANs & CrowdSec LAPI"]
+        CF["Cloudflare Edge<br/>DNS, WAF & Zero Trust"]
+        OPNsense["OPNsense VM<br/>VLANs & CrowdSec LAPI"]
     end
 
     subgraph CoreVLAN["Core Services VLAN"]
-        CoreTunnel["cloudflared\nCore Docker"]
-        CoreNPM["Core NPMplus\nInternal Proxy"]
-        Authentik["Authentik IdP\nSSO, MFA & LDAP"]
-        CoreApps["Core Apps\nVaultwarden, Mealie & BookStack"]
-        DNS["Unbound & AdGuard\nDoT & Local DNS"]
-        Semaphore["Ansible Semaphore\nAutomation & Sync"]
+        CoreTunnel["cloudflared<br/>Core Docker"]
+        CoreNPM["Core NPMplus<br/>Internal Proxy"]
+        Authentik["Authentik IdP<br/>SSO, MFA & LDAP"]
+        CoreApps["Vaultwarden, Mealie<br/>& BookStack"]
+        DNS["Unbound & AdGuard<br/>DoT & Local DNS"]
+        Semaphore["Ansible Semaphore<br/>Automation & Sync"]
     end
 
     subgraph DMZ["DMZ VLAN"]
-        MailNPM["Mail NPMplus\nDMZ Proxy & Outpost"]
-        Mailcow["Mailcow Suite\nSelf-Hosted Email"]
+        MailNPM["Mail NPMplus<br/>DMZ Proxy & Outpost"]
+        Mailcow["Mailcow Suite<br/>Self-Hosted Email"]
     end
 
     subgraph Storage["Storage, Media & Backup VLAN"]
-        NasTunnel["cloudflared\nTrueNAS Docker"]
-        NasNPM["TrueNAS NPMplus\nStorage Proxy & Outpost"]
-        TrueNAS["TrueNAS Scale\nZFS / NFS Storage"]
-        NasApps["TrueNAS Apps\nNextcloud & Plex"]
-        PBS["Proxmox Backup Server\nPrimary, Secondary & Offsite"]
+        NasTunnel["cloudflared<br/>TrueNAS Docker"]
+        NasNPM["TrueNAS NPMplus<br/>Storage Proxy & Outpost"]
+        TrueNAS["TrueNAS Scale<br/>ZFS & NFS Storage"]
+        NasApps["Nextcloud & Plex<br/>TrueNAS Docker"]
+        PBS["Proxmox Backup Server<br/>Primary, Secondary & Offsite"]
     end
 
-    subgraph Cluster["Hypervisor Foundation - Proxmox VE Cluster"]
-        PVE["pve-node-01 | pve-node-02 | pve-node-03\nHosts All VMs, LXCs & Docker Stacks"]
+    subgraph Compute["Proxmox VE Cluster"]
+        PVE1["pve-node-01"]
+        PVE2["pve-node-02"]
+        PVE3["pve-node-03"]
     end
 
     Internet --> CF
@@ -85,12 +87,9 @@ flowchart LR
     NasNPM --> TrueNAS
     NasNPM --> NasApps
 
-    Cluster ==>|Virtualizes & Powers| Edge
-    Cluster ==>|Virtualizes & Powers| CoreVLAN
-    Cluster ==>|Virtualizes & Powers| DMZ
-    Cluster ==>|Virtualizes & Powers| Storage
-    Cluster -.->|Encrypted Backups| PBS
-    Semaphore -.->|SSH & API Automation| Cluster
+    Compute --- Storage
+    Compute -.->|Encrypted Backups| PBS
+    Semaphore -.->|SSH & API Automation| Compute
 ```
 
 ## Automated Documentation Pipeline
