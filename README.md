@@ -31,13 +31,13 @@ I’m sharing this repository publicly because I believe the best way to learn I
 flowchart TB
     Internet((Internet / Remote Users))
 
-    subgraph Edge["Edge & Zero-Trust Access"]
+    subgraph Edge["Edge & Firewall"]
         CF["Cloudflare Edge<br/>(DNS / WAF / Zero Trust)"]
-        Tunnel["Cloudflare Tunnel<br/>(Outbound-Only)"]
         OPNsense["OPNsense Firewall<br/>(VLAN Segmentation & CrowdSec LAPI)"]
     end
 
     subgraph CoreVLAN["Core Services VLAN"]
+        CoreTunnel["cloudflared Connector<br/>(Core Docker)"]
         CoreNPM["Core NPMplus<br/>(Internal Reverse Proxy)"]
         Authentik["Authentik IdP<br/>(SSO / MFA / WebAuthn / LDAP)"]
         DNS["Unbound & AdGuard Home<br/>(DoT & Split-Horizon DNS)"]
@@ -45,7 +45,7 @@ flowchart TB
         Monitoring["Prometheus, Grafana & NUT<br/>(Metrics, Alerts & UPS Power)"]
     end
 
-    subgraph DMZ["DMZ & Public-Facing Services"]
+    subgraph DMZ["DMZ VLAN"]
         MailNPM["Mail Server NPMplus<br/>(DMZ Reverse Proxy & Outpost)"]
         Mailcow["Mailcow Suite<br/>(Self-Hosted Email)"]
     end
@@ -57,6 +57,7 @@ flowchart TB
     end
 
     subgraph Storage["Storage, Backup & Media VLAN"]
+        NasTunnel["cloudflared Connector<br/>(TrueNAS Docker)"]
         NasNPM["TrueNAS NPMplus<br/>(Storage Reverse Proxy & Outpost)"]
         TrueNAS["TrueNAS<br/>(NFS Shared Storage & Nextcloud)"]
         Plex["Plex Media Server<br/>(Hosted on TrueNAS)"]
@@ -64,14 +65,15 @@ flowchart TB
     end
 
     Internet --> CF
-    CF -->|Port 443| MailNPM
-    CF --> Tunnel
-    Tunnel --> OPNsense
+    Internet --> OPNsense
 
-    OPNsense <--> CoreNPM
-    OPNsense --> MailNPM
+    CF <-->|Zero-Trust Tunnel| CoreTunnel
+    CF <-->|Zero-Trust Tunnel| NasTunnel
+
+    OPNsense -->|Port 443| MailNPM
     OPNsense <--> DNS
 
+    CoreTunnel --> CoreNPM
     CoreNPM <--> Authentik
     CoreNPM --> Semaphore
     CoreNPM --> Monitoring
@@ -80,6 +82,7 @@ flowchart TB
     MailNPM --> Mailcow
     MailNPM -->|Proxies Plex| Plex
 
+    NasTunnel --> NasNPM
     NasNPM <-->|Outpost Auth| Authentik
     NasNPM --> TrueNAS
 
