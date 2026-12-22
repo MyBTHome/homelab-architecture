@@ -40,7 +40,7 @@ flowchart TB
         CoreTunnel["cloudflared<br/>Core Docker"]
         CoreNPM["Core NPMplus<br/>Internal Proxy"]
         Authentik["Authentik IdP<br/>SSO, MFA & LDAP"]
-        CoreApps["Vaultwarden, Mealie<br/>& BookStack"]
+        CoreApps["Vaultwarden, Mealie<br/>& BookStack<br/>& Nextcloud"]
         DNS["Unbound & AdGuard<br/>DoT & Local DNS"]
         Semaphore["Ansible Semaphore<br/>Automation & Sync"]
     end
@@ -54,11 +54,11 @@ flowchart TB
         NasTunnel["cloudflared<br/>TrueNAS Docker"]
         NasNPM["TrueNAS NPMplus<br/>Storage Proxy & Outpost"]
         TrueNAS["TrueNAS Scale<br/>ZFS & NFS Storage"]
-        NasApps["Nextcloud & Plex<br/>TrueNAS Docker"]
+        NasApps["Plex<br/>TrueNAS Docker"]
         PBS["Proxmox Backup Server<br/>Primary, Secondary & Offsite"]
     end
 
-    subgraph Compute["Proxmox VE Cluster"]
+    subgraph Compute["Proxmox VE Cluster (Hypervisor Foundation — Hosts All VMs, LXCs & Docker Stacks)"]
         PVE1["pve-node-01"]
         PVE2["pve-node-02"]
         PVE3["pve-node-03"]
