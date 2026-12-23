@@ -1,6 +1,6 @@
 # DNS, Dynu Relay & Outproxy
 
-> 🔄 **Last Synced:** 2026-12-22 03:18:22 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Mailcow**)
+> 🔄 **Last Synced:** 2026-12-23 03:18:21 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Mailcow**)
 
 ## 📊 Summary
 
@@ -30,7 +30,7 @@ Because residential ISP connections (Spectrum) block inbound/outbound port `25` 
 ```text
 Public IP: <PUBLIC_IP>
 PTR: syn-024-178-016-193.res.spectrum.com. 
-MX: 20 store2.dynu.com. 10 store1.dynu.com. 
+MX: 10 store1.dynu.com. 20 store2.dynu.com. 
 SPF/TXT: "v=spf1 a:spf-relay.dynu.com ~all" 
 DKIM (mail._domainkey.relay): "k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuKwxu8o1wHoHuIfcSKsWiX3ujdfjzVfZ93J7aCXJN1vLBENQM17SgYk9FrD5WlrWG+vd8s7jacHI8ZlLPn/j+ePWWURn+b5WZz+dsN4q3DHba2UXiqeUa+CZOuPN2tvala3f3ZgUUi43WXPtiBOhf1hx0dQMgUs4iUMcX3ocd3shH9Y5owd5nYqDfgQIqMdYZdL4xvqbBO" "rZ7wnGsmNB1+K71rgTZv3HMfUdetEKrDVpjEYWAIGokptia410Ct0AiQCWOjGoEZMhNIQ+5hDCz1MchLHMjb9DWKn8spEJlBTk0oT9wyozdEqYGdUu5+stSKNdrgA8DOqO6nYq8a+D8QIDAQAB" 
 DMARC: "v=DMARC1; p=quarantine; rua=mailto:<APP_ID>@dmarc-reports.cloudflare.net" 

@@ -1,12 +1,12 @@
 # WAF Custom Firewall Rules
 
-> 🔄 **Last Synced:** 2026-12-22 03:17:50 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Cloudflare**)
+> 🔄 **Last Synced:** 2026-12-23 03:17:51 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Cloudflare**)
 
 ## 🛡️ WAF & Traffic Overview (`example.com`)
 
 | 📋 Custom Rules | 🟢 Enabled | 🌐 HTTP Requests (24h) | 🚨 Threats (24h) | 📊 Threat Portal |
 | :---: | :---: | :---: | :---: | :---: |
-| **3** | **2** | **14925** | **1938** | <a href="https://dash.cloudflare.com/<APP_ID>/example.com/security/events" target="_blank" rel="noopener noreferrer">Security Events ↗</a> |
+| **3** | **2** | **12696** | **1844** | <a href="https://dash.cloudflare.com/<APP_ID>/example.com/security/events" target="_blank" rel="noopener noreferrer">Security Events ↗</a> |
 
 > ℹ️ **Note:** Cloudflare Free plans expose zone-wide request and threat counts via GraphQL (`httpRequests1dGroups`), while individual custom WAF rule logs are viewed in <a href="https://dash.cloudflare.com/<APP_ID>/example.com/security/security-rules" target="_blank" rel="noopener noreferrer">WAF Rules ↗</a>.
 

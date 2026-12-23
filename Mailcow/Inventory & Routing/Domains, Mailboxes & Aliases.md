@@ -1,6 +1,6 @@
 # Domains, Mailboxes & Aliases
 
-> 🔄 **Last Synced:** 2026-12-22 03:18:22 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Mailcow**)
+> 🔄 **Last Synced:** 2026-12-23 03:18:21 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Mailcow**)
 
 ## 📊 Summary
 
@@ -22,9 +22,9 @@
 | 🚦 Status | 📧 Address | 👤 Name | 💾 Quota Used |
 | :---: | :--- | :--- | :---: |
 | ⚪ Disabled | **user@example.com** | Tina Athletico | 0.2 MB / 0.0 GiB |
-| 🟢 Yes | **user@example.com** | Tina K | 71.0 MB / 0.0 GiB |
+| 🟢 Yes | **user@example.com** | Tina K | 71.6 MB / 0.0 GiB |
 | ⚪ Disabled | **user@example.com** | JoJo | 0.3 MB / 0.0 GiB |
-| 🟢 Yes | **user@example.com** | admin K | 296.5 MB / 0.0 GiB |
+| 🟢 Yes | **user@example.com** | admin K | 298.1 MB / 0.0 GiB |
 | 🟢 Yes | **user@example.com** | Test Account | 1.0 MB / 0.0 GiB |
 | 🟢 Yes | **user@example.com** | Maddi K | 6.0 MB / 0.0 GiB |
 | 🟢 Yes | **user@example.com** | Mason K | 7.3 MB / 0.0 GiB |

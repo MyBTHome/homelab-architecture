@@ -1,12 +1,12 @@
 # Storage Pools, Datasets & Shares
 
-> 🔄 **Last Synced:** 2026-12-22 03:15:41 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - TrueNAS**)
+> 🔄 **Last Synced:** 2026-12-23 03:15:42 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - TrueNAS**)
 
 ## 🖥️ System Overview (`truenas`)
 
 | 🏷️ Hostname | 💓 Status | 📦 TrueNAS Version | ⏱️ Uptime | 🗄️ ZFS Pools | 📂 Shares (SMB / NFS) |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| `truenas` | 🟢 **Online** | `25.10.9` | 1d 4h | **2** | **1** SMB / **1** NFS |
+| `truenas` | 🟢 **Online** | `25.10.9` | 2d 4h | **2** | **1** SMB / **1** NFS |
 
 ---
 
