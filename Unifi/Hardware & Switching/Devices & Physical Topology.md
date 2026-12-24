@@ -1,6 +1,6 @@
 # Devices & Physical Topology
 
-> 🔄 **Last Synced:** 2026-12-23 03:18:02 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Unifi**)
+> 🔄 **Last Synced:** 2026-12-24 03:18:02 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Unifi**)
 
 ## 📊 Summary
 
@@ -42,14 +42,14 @@ OPNsense Gateway (Router / Firewall / DHCP)
 | :---: | :--- | :---: | :---: | :--- |
 | **1** | Bsmnt AP | 🟢 1000 Mbps | ⚡ 4.11W | `70:⁠a7:⁠41:⁠c6:⁠9b:⁠54` |
 | **2** | BTServer | 🟢 1000 Mbps | — | `9c:⁠6b:⁠00:⁠a9:⁠b2:⁠8f` |
-| **3** | Upper AP | 🟢 1000 Mbps | ⚡ 4.24W | `70:⁠a7:⁠41:⁠c6:⁠69:⁠4c` |
-| **4** | Closet-AP | 🟢 1000 Mbps | ⚡ 4.18W | `70:⁠a7:⁠41:⁠cf:⁠7a:⁠00` |
+| **3** | Upper AP | 🟢 1000 Mbps | ⚡ 4.89W | `70:⁠a7:⁠41:⁠c6:⁠69:⁠4c` |
+| **4** | Closet-AP | 🟢 1000 Mbps | ⚡ 4.07W | `70:⁠a7:⁠41:⁠cf:⁠7a:⁠00` |
 | **5** | Attic Switch | 🟢 1000 Mbps | ⚡ 1.39W | `60:⁠22:⁠32:⁠3c:⁠ed:⁠2c` |
 | **6** | RP4 | ⚪ Down | — | `d8:⁠9e:⁠f3:⁠00:⁠64:⁠95` |
 | **7** | pve-node-02 | 🟢 1000 Mbps | — | `cc:⁠28:⁠aa:⁠46:⁠84:⁠46` |
 | **8** | FireStick Max | 🟢 100 Mbps | — | `8c:⁠2a:⁠85:⁠e5:⁠df:⁠30` |
 | **9** | HisenseTV | 🟢 10 Mbps | — | `ca:⁠2c:⁠4f:⁠6b:⁠9d:⁠86` |
-| **10** | PS5 | 🟢 100 Mbps | — | `70:⁠66:⁠2a:⁠b7:⁠a0:⁠78` |
+| **10** | PS5 | ⚪ Down | — | `70:⁠66:⁠2a:⁠b7:⁠a0:⁠78` |
 | **11** | pve-node-01 | 🟢 1000 Mbps | — | `bc:⁠24:⁠11:⁠3d:⁠55:⁠61` |
 | **12** | MstrBd Stick | 🟢 1000 Mbps | — | `28:⁠73:⁠f6:⁠a0:⁠4e:⁠a4` |
 | **13** | BT-Backup | ⚪ Down | — | `dc:⁠4a:⁠3e:⁠6f:⁠ff:⁠a6` |

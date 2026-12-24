@@ -1,12 +1,12 @@
 # Page 1: CrowdSec Active Decisions
 
-> 🔄 **Last Synced:** 2026-12-23 03:15:17 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - OPNsense**)
+> 🔄 **Last Synced:** 2026-12-24 03:15:16 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - OPNsense**)
 
 ## 🛡️ CrowdSec Overview
 
 | 🚨 Active Decisions (Bans) | 📋 Recent Alerts | 🔌 LAPI / Service Status |
 | :---: | :---: | :---: |
-| **3** | **231** | 🟢 **Running** |
+| **4** | **274** | 🟢 **Running** |
 
 ---
 
@@ -14,37 +14,38 @@
 
 | 🌐 Blocked IP / Scope | ⚡ Action | 🛡️ Scenario / Reason | 📍 Origin | ⏳ Duration |
 | :---: | :---: | :--- | :---: | :---: |
-| `—` | `BAN` | crowdsecurity/CVE-2022-41082 | `—` | — |
-| `—` | `BAN` | crowdsecurity/http-probing | `—` | — |
 | `—` | `BAN` | crowdsecurity/http-open-proxy | `—` | — |
+| `—` | `BAN` | crowdsecurity/http-probing | `—` | — |
+| `—` | `BAN` | crowdsecurity/http-path-traversal-probing | `—` | — |
+| `—` | `BAN` | crowdsecurity/appsec-vpatch | `—` | — |
 ---
 
 ## 📋 Recent Alerts
 
 | 🆔 Alert ID | 🌐 Source IP | 🛡️ Scenario / Reason | 🌍 Country / Origin | ⚡ Decision |
 | :---: | :---: | :--- | :---: | :---: |
-| `27887` | `34.96.52.119` | crowdsecurity/vpatch-env-access | US | — |
-| `27885` | `40.119.29.247` | crowdsecurity/CVE-2022-41082 | US | ban:1 |
-| `27884` | `40.119.29.247` | crowdsecurity/vpatch-CVE-2022-41082 | US | — |
-| `27883` | `158.120.255.246` | crowdsecurity/vpatch-git-config | US | — |
-| `27882` | `35.199.62.39` | crowdsecurity/vpatch-env-access | US | — |
-| `27881` | `34.125.3.236` | crowdsecurity/vpatch-env-access | US | — |
-| `27879` | `8.234.102.40` | crowdsecurity/vpatch-env-access | IN | — |
-| `27878` | `34.97.100.240` | crowdsecurity/http-probing | JP | ban:1 |
-| `27877` | `95.214.53.196` | crowdsecurity/http-open-proxy | PL | ban:1 |
-| `27875` | `97.107.131.17` | firewallservices/pf-scan-multi_ports | US | ban:1 |
-| `27874` | `168.144.168.161` | crowdsecurity/http-bad-user-agent | AU | ban:1 |
-| `27873` | `196.251.102.175` | crowdsecurity/vpatch-git-config | SC | — |
-| `27871` | `167.94.146.61` | crowdsecurity/http-bad-user-agent | US | ban:1 |
-| `27866` | `95.214.53.196` | crowdsecurity/http-open-proxy | PL | ban:1 |
-| `27861` | `66.132.224.247` | crowdsecurity/http-bad-user-agent | US | ban:1 |
-| `27860` | `149.245.192.43` | crowdsecurity/http-open-proxy | DE | ban:1 |
-| `27858` | `185.224.3.75` | crowdsecurity/http-open-proxy | AT | ban:1 |
-| `27857` | `95.214.53.196` | crowdsecurity/http-open-proxy | PL | ban:1 |
-| `27855` | `66.92.160.13` | crowdsecurity/appsec-vpatch | BR | ban:1 |
-| `27854` | `66.92.160.13` | crowdsecurity/vpatch-env-access | BR | — |
-| `27853` | `66.92.160.13` | crowdsecurity/vpatch-laravel-debug-mode | BR | — |
-| `27851` | `3.137.136.201` | firewallservices/pf-scan-multi_ports | US | ban:1 |
-| `27849` | `95.214.53.196` | crowdsecurity/http-open-proxy | PL | ban:1 |
-| `27848` | `207.154.199.240` | crowdsecurity/http-probing | DE | ban:1 |
-| `27847` | `34.39.98.127` | crowdsecurity/http-probing | GB | ban:1 |
+| `27949` | `95.214.53.196` | crowdsecurity/http-open-proxy | PL | ban:1 |
+| `27948` | `130.12.182.52` | crowdsecurity/http-probing | SI | ban:1 |
+| `27947` | `130.12.182.52` | crowdsecurity/http-sensitive-files | SI | ban:1 |
+| `27946` | `130.12.182.52` | crowdsecurity/vpatch-env-access | SI | — |
+| `27945` | `34.138.213.171` | crowdsecurity/vpatch-CVE-2026-142748 | US | — |
+| `27944` | `34.138.213.171` | crowdsecurity/vpatch-CVE-2026-142748 | US | — |
+| `27943` | `34.138.213.171` | crowdsecurity/http-path-traversal-probing | US | ban:1 |
+| `27942` | `34.138.213.171` | crowdsecurity/vpatch-CVE-2026-142748 | US | — |
+| `27941` | `34.138.213.171` | crowdsecurity/vpatch-CVE-2026-142748 | US | — |
+| `27940` | `66.92.160.13` | crowdsecurity/appsec-vpatch | BR | ban:1 |
+| `27939` | `66.92.160.13` | crowdsecurity/vpatch-env-access | BR | — |
+| `27938` | `66.92.160.13` | crowdsecurity/vpatch-laravel-debug-mode | BR | — |
+| `27935` | `95.214.53.196` | crowdsecurity/http-open-proxy | PL | ban:1 |
+| `27925` | `95.214.53.196` | crowdsecurity/http-open-proxy | PL | ban:1 |
+| `27923` | `34.96.52.48` | crowdsecurity/appsec-vpatch | US | ban:1 |
+| `27922` | `34.96.52.48` | crowdsecurity/vpatch-git-config | US | — |
+| `27921` | `34.96.52.48` | crowdsecurity/http-probing | US | ban:1 |
+| `27920` | `34.96.52.48` | crowdsecurity/vpatch-env-access | US | — |
+| `27918` | `45.138.12.215` | crowdsecurity/vpatch-env-access | LT | — |
+| `27917` | `45.138.12.215` | crowdsecurity/vpatch-env-access | LT | — |
+| `27916` | `45.138.12.215` | crowdsecurity/vpatch-env-access | LT | — |
+| `27914` | `95.214.53.196` | crowdsecurity/http-open-proxy | PL | ban:1 |
+| `27913` | `85.11.167.160` | crowdsecurity/vpatch-git-config | NL | — |
+| `27912` | `139.59.13.45` | crowdsecurity/appsec-vpatch | IN | ban:1 |
+| `27911` | `139.59.13.45` | crowdsecurity/vpatch-env-access | IN | — |
