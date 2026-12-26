@@ -1,12 +1,12 @@
 # Applications & Providers Inventory
 
-> 🔄 **Last Synced:** 2026-12-25 03:16:02 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Authentik**)
+> 🔄 **Last Synced:** 2026-12-26 03:15:59 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Authentik**)
 
 ## 🛡️ SSO Overview
 
 | 📱 Total Applications | 🔗 Provider-Backed | 🔖 Bookmark / Unbound | 🔑 Total Providers |
 | :---: | :---: | :---: | :---: |
-| **65** | 55 | 10 | **55** |
+| **66** | 56 | 10 | **56** |
 
 ---
 
@@ -36,6 +36,7 @@
 | **Guac** | `guac` | [guac.example.com/#](https://guac.example.com/#/) | `Guac_OAuth` | Remote_Access |
 | **Immich** | `immich` | [immich.example.com/auth/login?autoLaunch=1](https://immich.example.com/auth/login?autoLaunch=1) | `Immich_OAuth` | Core |
 | **Infisical** | `infisical` | [infisical.example.com](https://infisical.example.com) | `Infisical_OAuth` | Security |
+| **Jellyfin** | `jellyfin` | [jelly.example.com/Moonfin/Web](https://jelly.example.com/Moonfin/Web/) | `Jellyfin_OAuth` | Entertainment |
 | **Komodo** | `komodo` | [komodo.example.com/auth/oidc/login](https://komodo.example.com/auth/oidc/login) | `Komodo_OAuth` | — |
 | **LDAP** | `ldap` | — | `LDAP` | — |
 | **Lidarr** | `lidarr` | [lidarr.example.com](https://lidarr.example.com) | `Lidarr_Proxy` | Media_Management |
@@ -103,6 +104,7 @@
 | **Guac_OAuth** | `OAUTH2` | **Guac** |
 | **Immich_OAuth** | `OAUTH2` | **Immich** |
 | **Infisical_OAuth** | `OAUTH2` | **Infisical** |
+| **Jellyfin_OAuth** | `OAUTH2` | **Jellyfin** |
 | **Komodo_OAuth** | `OAUTH2` | **Komodo** |
 | **LDAP** | `LDAP` | **LDAP** |
 | **Lidarr_Proxy** | `PROXY` | **Lidarr** |

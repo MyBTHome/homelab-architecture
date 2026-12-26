@@ -1,12 +1,12 @@
 # plex_brainz
 
-> 🔄 **Last Synced:** 2026-12-25 03:16:26 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Docker Compose**)
+> 🔄 **Last Synced:** 2026-12-26 03:16:22 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Docker Compose**)
 
 ## 🐳 Stack Overview
 
 | 📊 Status | 🖥️ Host Node | 🎛️ Orchestration | 📦 Services | 🌐 Networks |
 | :---: | :---: | :---: | :---: | :---: |
-| 🟢 **Running** | `119-truenas` | <a href="https://arcane.example.com" target="_blank" rel="noopener noreferrer">Arcane</a> / <a href="https://github.com/Homelab/TrueNAS-Media/tree/main/plex_brainz" target="_blank" rel="noopener noreferrer">GitHub</a> | **6** | `plex_net`, `npm` |
+| 🟢 **Running** | `119-truenas` | <a href="https://arcane.example.com" target="_blank" rel="noopener noreferrer">Arcane</a> / <a href="https://github.com/Homelab/TrueNAS-Media/tree/main/plex_brainz" target="_blank" rel="noopener noreferrer">GitHub</a> | **7** | `plex_net`, `npm` |
 
 > 🔐 **Environment Variables (`.env`):** Managed securely inside the <a href="https://arcane.example.com" target="_blank" rel="noopener noreferrer">Arcane</a> management portal and backed up nightly via **Proxmox Backup Server (PBS)**.
 
@@ -17,6 +17,7 @@
 | 🏷️ Service Name | 📦 Container Name | 🖼️ Docker Image | 🌐 Networks | 💾 Host Volumes |
 | :--- | :---: | :--- | :---: | :--- |
 | **plex** | `plex` | `lscr.io/linuxserver/plex:latest` | `plex_net` | `${PLEX_CONFIG_DIR}`, `${HGST_PLEX_MEDIA_PATH}`, `${PLEX_TRANSCODE_DIR}` |
+| **jellyfin** | `jellyfin` | `lscr.io/linuxserver/jellyfin:latest` | `plex_net, npm` | `${JELLYFIN_CONFIG_DIR}`, `${HGST_PLEX_MEDIA_PATH}`, `${JELLYFIN_TRANSCODE_DIR}` |
 | **lidarr** | `lidarr` | `linuxserver/lidarr:nightly` | `plex_net, npm` | `${LIDARR_CONFIG_PATH}`, `${HGST_PLEX_MEDIA_PATH}`, `${NVME_DOWNLOADS_PATH}`, `${HOST_DOCKER_SOCK_PATH}` |
 | **sonarr** | `sonarr` | `linuxserver/sonarr:latest` | `plex_net, npm` | `${SONARR_CONFIG_PATH}`, `${HGST_PLEX_MEDIA_PATH}`, `${NVME_DOWNLOADS_PATH}` |
 | **radarr** | `radarr` | `linuxserver/radarr:latest` | `plex_net, npm` | `${RADARR_CONFIG_PATH}`, `${HGST_PLEX_MEDIA_PATH}`, `${NVME_DOWNLOADS_PATH}` |
@@ -54,6 +55,37 @@ services:
       - ${PLEX_CONFIG_DIR}:/config
       - ${HGST_PLEX_MEDIA_PATH}:/data
       - ${PLEX_TRANSCODE_DIR}:/transcode
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+    
+  jellyfin:
+    image: lscr.io/linuxserver/jellyfin:latest
+    container_name: jellyfin
+    ports:
+       - 8096:8096/tcp
+      # - 8920:8920/tcp # Optional: HTTPS port
+      # - 7359:7359/udp # Optional: Local network auto-discovery
+      # - 1900:1900/udp # Optional: DLNA
+    networks:
+      - plex_net
+      - npm # Uncomment or keep as needed for Nginx Proxy Manager
+    environment:
+      - PUID=${MY_PUID} # Or 1000, matching your Plex permissions
+      - PGID=${MY_PGID} # Or 1000
+      - TZ=${MY_TZ}
+      - JELLYFIN_PublishedServerUrl=https://jellyfin.${MY_DOMAIN} # Optional: helps with remote discovery
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    volumes:
+      - ${JELLYFIN_CONFIG_DIR}:/config
+      - ${HGST_PLEX_MEDIA_PATH}:/data
+      - ${JELLYFIN_TRANSCODE_DIR}:/transcode # Keep separate from Plex's transcode folder
     deploy:
       resources:
         reservations:

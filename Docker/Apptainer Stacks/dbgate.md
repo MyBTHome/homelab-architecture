@@ -1,6 +1,6 @@
 # dbgate
 
-> 🔄 **Last Synced:** 2026-12-25 03:16:26 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Docker Compose**)
+> 🔄 **Last Synced:** 2026-12-26 03:16:22 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Docker Compose**)
 
 ## 🐳 Stack Overview
 
@@ -16,7 +16,7 @@
 
 | 🏷️ Service Name | 📦 Container Name | 🖼️ Docker Image | 🌐 Networks | 💾 Host Volumes |
 | :--- | :---: | :--- | :---: | :--- |
-| **dbgate** | `db-gate` | `dbgate/dbgate:latest` | `mariadb, postgres, mongo, proxy` | `dbgate_data`, `${LOGIN_CRED_DIR}` |
+| **dbgate** | `db-gate` | `dbgate/dbgate:latest` | `mariadb, postgres, mongo, proxy` | `dbgate_data`, `${NXTCLD_DB_BAK_DIR}`, `${GENERAL_DB_BAK_DIR}` |
 ---
 
 ## 📄 Compose Definition (`compose.yaml`)
@@ -38,13 +38,15 @@ services:
     volumes:
       # This maps a local folder to the container's config directory for persistence
       - dbgate_data:/home/automation/.dbgate
-      - ${LOGIN_CRED_DIR}:/home/dbgate-docker/data    # Optional: Add login credentials for the web interface
+      - ${NXTCLD_DB_BAK_DIR}:/home/automation/.dbgate/files/nextcloud:ro
+      - ${GENERAL_DB_BAK_DIR}:/home/automation/.dbgate/files/general:ro
+#      - ${LOGIN_CRED_DIR}:/home/dbgate-docker/data    # Optional: Add login credentials for the web interface
     environment:
       # Set a password for the 'admin' user to secure access
-      LOGIN: ${LOGIN_USER}
+#      LOGIN: ${LOGIN_USER}
       PERMISSIONS: admin
       DBGATE_ROOT_DIR: ${DBGATE_ROOT_DIR}
-      FILE_BROWSER_ROOT: ${FILE_BROWSER_ROOT}
+      FILE_BROWSER_ROOT: /backups
 #      PASSWORD: 
    
 #    secrets:

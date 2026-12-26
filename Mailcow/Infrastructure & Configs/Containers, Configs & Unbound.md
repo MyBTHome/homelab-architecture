@@ -1,6 +1,6 @@
 # Containers, Configs & Unbound
 
-> 🔄 **Last Synced:** 2026-12-25 03:18:23 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Mailcow**)
+> 🔄 **Last Synced:** 2026-12-26 03:18:16 CST via <a href="https://ansible.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Mailcow**)
 
 ## 📊 Summary
 
@@ -30,7 +30,7 @@
 | 🟢 **Online** | **redis-mailcow** | 2026-12-22T05:39:28.688729679Z |
 | 🟢 **Online** | **rspamd-mailcow** | 2026-12-22T05:51:00.32876692Z |
 | 🟢 **Online** | **sogo-mailcow** | 2026-12-22T05:39:29.528384405Z |
-| 🟢 **Online** | **unbound-mailcow** | 2026-12-22T05:39:30.284316014Z |
+| 🟢 **Online** | **unbound-mailcow** | 2026-12-26T05:04:20.992612137Z |
 | 🟢 **Online** | **watchdog-mailcow** | 2026-12-22T05:39:31.354221667Z |
 ---
 
