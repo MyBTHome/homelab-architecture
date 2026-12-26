@@ -2,7 +2,7 @@
 
 ## Overview
 Nextcloud user data and database state are backed up daily using a two-layer strategy:
-1. **Application-Level Agent Backup (Primary):** Orchestrated via [Ansible Semaphore](https://example.com) at **2:00 AM CST daily**, dumping `clouddb` from `db-maria` and pushing `/mnt/nxtcld/` directly to [Proxmox Backup Server (pbs-primary)](https://pbs-primary.example.com) as `cloud_data.pxar`.
+1. **Application-Level Agent Backup (Primary):** Orchestrated via [Ansible Semaphore](https://ansible.example.com) at **2:00 AM CST daily**, dumping `clouddb` from `db-maria` and pushing `/mnt/nxtcld/` directly to [Proxmox Backup Server (pbs-primary)](https://pbs-primary.example.com) as `cloud_data.pxar`.
 2. **Hypervisor VM Backup:** Full VM snapshot of `apptainer` (VM 117 on `pve-node-02`), excluding the large `/mnt/nxtcld/` virtual disk to keep VM snapshots fast and avoid duplicate storage.
 
 ---

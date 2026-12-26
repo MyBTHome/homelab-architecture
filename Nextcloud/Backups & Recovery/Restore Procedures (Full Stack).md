@@ -1,7 +1,5 @@
 # Restore Procedures (Full Stack)
 
-# Restore Procedures (Full Stack)
-
 Use this CLI procedure to recover from a corrupted Nextcloud instance, failed major upgrade, database corruption, or complete loss of `/mnt/nxtcld/`.
 
 > **Warning:** Restoring `clouddb_YYYYMMDD.sql.gz` rolls the entire Nextcloud database back to the 2:00 AM backup point. Any shares, tags, calendar/contact updates, or file uploads created after that snapshot will be overwritten.
