@@ -1,6 +1,6 @@
 # dbgate
 
-> 🔄 **Last Synced:** homelab-vm 03:16:19 CST via <a href="https://<service>.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Docker Compose**)
+> 🔄 **Last Synced:** homelab-vm 03:16:17 CST via <a href="https://<service>.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Docker Compose**)
 
 ## 🐳 Stack Overview
 
@@ -16,7 +16,7 @@
 
 | 🏷️ Service Name | 📦 Container Name | 🖼️ Docker Image | 🌐 Networks | 💾 Host Volumes |
 | :--- | :---: | :--- | :---: | :--- |
-| **dbgate** | `db-admin-app` | `dbgate/dbgate:latest` | `mariadb, postgres, mongo, proxy` | `${DBGATE_DATA_DIR}`, `${NXTCLD_DB_BAK_DIR}`, `${GENERAL_DB_BAK_DIR}` |
+| **dbgate** | `db-admin-app` | `dbgate/dbgate:latest` | `mariadb, postgres, mongo, proxy` | `${DBGATE_DATA_DIR}` |
 ---
 
 ## 📄 Compose Definition (`compose.yaml`)
@@ -36,13 +36,13 @@ services:
       - proxy-net
     volumes:
       - ${DBGATE_DATA_DIR}:/home/automation/.dbgate
-      - ${NXTCLD_DB_BAK_DIR}:/home/automation/.dbgate/files/nextcloud:ro
-      - ${GENERAL_DB_BAK_DIR}:/home/automation/.dbgate/files/general:ro
+#      - ${NXTCLD_DB_BAK_DIR}:/home/automation/.dbgate/files/nextcloud:ro
+#      - ${GENERAL_DB_BAK_DIR}:/home/automation/.dbgate/files/general:ro
     environment:
       PERMISSIONS: admin
       DBGATE_ROOT_DIR: ${DBGATE_ROOT_DIR}
       FILE_BROWSER_ROOT: /backups
-
+      
 networks:
   mariadb-net:
     external: true

@@ -1,6 +1,6 @@
 # Site, STP & Global AP Settings
 
-> 🔄 **Last Synced:** homelab-vm 03:17:48 CST via <a href="https://<service>.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Unifi**)
+> 🔄 **Last Synced:** homelab-vm 03:17:44 CST via <a href="https://<service>.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Unifi**)
 
 ## 📊 Summary
 

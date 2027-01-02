@@ -61,16 +61,28 @@ Every project across all three Arcane agents is registered in **Bidirectional** 
 | **Destination Folder** | `<HostFolder>/<project_name>` | Isolates stacks cleanly by host (`docker-host/`, `BT-Mail/`, `TrueNAS/`) |
 | **Mode** | `Bidirectional` | Allows both UI edits in Arcane and local Git commits from VS Code |
 | **Commit on Save** | `Enabled` | Immediately commits and pushes `compose.yaml` changes made in Arcane's UI |
-| **Auto Sync** | `Disabled` | Prevents excessive GitHub API polling across ~30+ stacks; relies on webhooks or manual sync |
+| **Auto Sync** | `Disabled` | Eliminates GitHub API polling across ~30+ stacks in favor of event-driven GitHub webhooks |
 | **Redeploy Policy** | `When running` | Automatically restarts active stacks when updated via Git without accidentally starting archived stacks |
 
 ---
 
-## 4. Automated BookStack Documentation Pipeline
+## 4. Event-Driven Webhook Pipeline (Code-Server → GitHub → Cloudflare → Arcane)
 
-BookStack documentation for all Docker stacks is kept in sync automatically via **Ansible Semaphore** (`Sync Docs - Compose Stacks` -> `playbooks/sync_compose_docs.yml`):
+Rather than relying on scheduled polling, commits pushed to `<org>/<repo>` (from `code-server` on `mail-server`/`truenas` or local workstations) trigger immediate deployments via a zero-trust webhook pipeline that keeps the Arcane management dashboard completely private:
 
-1. **Single Repository Clone:** Ansible clones `homelab-stacks` once into `/tmp/compose_sync/homelab-stacks`.
-2. **Live Status Enrichment:** `tasks/sync_single_compose_repo.yml` queries each Arcane agent's REST API (`/projects` and `/projects?archived=true`) to map real-time container states (`🟢 Running`, `🟡 Partially Running`, `🔴 Stopped`, `📦 Archived`).
-3. **Chapter Routing:** Each top-level folder (`docker-host/`, `BT-Mail/`, `TrueNAS/`) is rendered through `templates/compose_stack.md.j2` and published into its corresponding chapter (**docker-host Stacks**, **BT-Mail Stacks**, **TrueNAS Stacks**).
-4. **Orphan Pruning:** Any BookStack page whose corresponding stack folder no longer exists in `homelab-stacks` is automatically deleted to prevent documentation drift.
+1. [Webhook Dispatch](https://github.com) (GitHub):** On every `push` event from code-server to `main`, GitHub sends three simultaneous `POST` requests (one per Arcane agent) to `https://<service>.example.com/api/webhooks/trigger/<arc_wh_token>`.
+2. [Edge Security Bypass](https://dash.cloudflare.com/<APP_ID>/example.com/security/security-rules/custom-rules/<APP_ID>) (Cloudflare WAF):** Custom Rule #1 (`Skip`) explicitly permits `POST` requests matching `<service>.example.com/api/webhooks/trigger/*` to bypass geo-blocking and Super Bot Fight Mode (`GitHub-Hookshot`) without disabling bot protection globally on `example.com`.
+3. [Path-Restricted Tunneling](https://dash.cloudflare.com/<APP_ID>/tunnels/<UUID>/routes) (`cloudflared`):** The `<service>.example.com` public hostname routes only `/api/webhooks/trigger/` internally to `http://arcane:3552`, dropping all other paths with `http_status:404`.
+[> *[Image placeholder: image-1798859735552.png]*](https://<service>.example.com/uploads/images/gallery/homelab-vm/image-1798859735552.png)
+4. [Selective Agent Sync](https://<service>.example.com/system/webhooks) (Arcane):** Each inbound webhook evaluates changes strictly for its assigned agent (`Only sync when managed files change · Skip disabled syncs`), ensuring only stacks with modified `compose.yaml` files are synced and redeployed.
+[> *[Image placeholder: image-1798859792851.png]*](https://<service>.example.com/uploads/images/gallery/homelab-vm/image-1798859792851.png)
+
+### Active Inbound Webhooks
+
+| Webhook Name | Target Agent | Token Prefix | Target Scope |
+| :--- | :--- | :--- | :--- |
+| **Deploy changed yaml(s) to docker-host projects** | `docker-host` (`0`) | `arc_wh_2618b725...` | All on agent · Managed files changed · Skip disabled |
+| **Sync updated yaml(s) to mail-server projects** | `BT-Mail` (`c49c30c9...`) | `arc_wh_93adf2ce...` | All on agent · Managed files changed · Skip disabled |
+| **Sync changed yaml(s) to TrueNAS projects** | `TrueNAS` (`8fb47008...`) | `arc_wh_2f48c139...` | All on agent · Managed files changed · Skip disabled |
+
+> **Testing & Onboarding Notes:** Arcane's `/api/webhooks/trigger/*` endpoint accepts `POST` requests only (`curl -X POST "https://<service>.example.com/api/webhooks/trigger/arc_wh_<token>"` returns `202 Accepted`; `GET` requests return `API endpoint not found`). Adding a future Arcane agent only requires creating a new inbound webhook in Arcane and registering its URL in Github `<org>/<repo>` Settings —no Cloudflare Tunnel or WAF modifications are needed.

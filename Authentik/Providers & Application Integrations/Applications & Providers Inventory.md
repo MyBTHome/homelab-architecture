@@ -1,6 +1,6 @@
 # Applications & Providers Inventory
 
-> 🔄 **Last Synced:** homelab-vm 03:15:58 CST via <a href="https://<service>.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Authentik**)
+> 🔄 **Last Synced:** homelab-vm 03:15:57 CST via <a href="https://<service>.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Authentik**)
 
 ## 🛡️ SSO Overview
 

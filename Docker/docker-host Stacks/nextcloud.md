@@ -1,6 +1,6 @@
 # nextcloud
 
-> 🔄 **Last Synced:** homelab-vm 03:16:19 CST via <a href="https://<service>.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Docker Compose**)
+> 🔄 **Last Synced:** homelab-vm 03:16:17 CST via <a href="https://<service>.example.com" target="_blank" rel="noopener noreferrer">Ansible Semaphore</a> (**Sync Docs - Docker Compose**)
 
 ## 🐳 Stack Overview
 
@@ -69,7 +69,8 @@ services:
               count: 1
               capabilities: [gpu]
     environment:
-      - NEXTCLOUD_HOST=${NEXTCLOUD_URL}
+      - NEXTCLOUD_HOST=http://cloud
+      - NEXTCLOUD_ALLOW_INSECURE=1
       - NVIDIA_VISIBLE_DEVICES=all
       - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
       - CACHE_DIR=/tmp/go-vod
